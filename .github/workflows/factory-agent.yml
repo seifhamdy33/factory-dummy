@@ -26,7 +26,7 @@ jobs:
       - name: fx from factory-core, pinned
         run: |
           d="$RUNNER_TEMP/factory-core"
-          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core f1ba7ce6bd0a512d40b7d4d12ccbb02e13e31f2c
+          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core 67a692e81b7d0ecfe683dae0a183ff60d85a2345
           git -C "$d" checkout -q FETCH_HEAD && chmod +x "$d/bin/fx"
           echo "$d/bin" >> "$GITHUB_PATH"
           echo "FACTORY_NEXT=$RUNNER_TEMP/factory-next-prompt" >> "$GITHUB_ENV"
@@ -39,6 +39,7 @@ jobs:
         run: '{ echo "prompt<<FACTORY_EOF"; cat "$FACTORY_NEXT"; echo; echo FACTORY_EOF; } >> "$GITHUB_OUTPUT" && rm "$FACTORY_NEXT"'
       - name: shape session
         uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
+        env: {FACTORY_PHASE: shape}  # the hooks' phase: state.json says build once the shape session runs fx build
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           plugin_marketplaces: https://github.com/seifhamdy33/factory-core.git
@@ -52,6 +53,7 @@ jobs:
       - name: build session
         if: steps.build.outputs.prompt != ''
         uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
+        env: {FACTORY_PHASE: build}  # the hooks' phase: state.json says build once the shape session runs fx build
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           plugin_marketplaces: https://github.com/seifhamdy33/factory-core.git
