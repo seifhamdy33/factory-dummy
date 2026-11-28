@@ -11,6 +11,10 @@ class Words(unittest.TestCase):
     def test_title_case(self):
         self.assertEqual(title_case("hELLO wORLD"), "Hello World")
 
+    def test_truncate_words(self):
+        from textkit import truncate_words
+        self.assertEqual(truncate_words("a b c", 2), "a b")
+
     def test_reverse_words(self):
         self.assertEqual(reverse_words("hello big world"), "world big hello")
         self.assertEqual(reverse_words("solo"), "solo")
