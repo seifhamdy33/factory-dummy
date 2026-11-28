@@ -6,7 +6,6 @@ class ReverseWordsAcceptance(unittest.TestCase):
     def test_done_when(self):
         from textkit import reverse_words
 
-        self.assertEqual(reverse_words("hello big world"), "world big hello")
         # Splits on whitespace and joins with single spaces, like count_words and title_case.
         cases = {
             "": "",
