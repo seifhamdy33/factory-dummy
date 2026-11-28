@@ -1,0 +1,48 @@
+# .factory/config.toml: the optional factory overlay for this repo (factory-core spec: Overlay contract).
+# Set only what differs from the core defaults shown in the comments. This file is a gate file (always T3).
+project = "factory-dummy"                       # default: the GitHub repo name
+
+# tests = ["tests/**", "test/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
+# acceptance_glob = "tests/acceptance/test_{issue}_*"
+# specs_dir = "docs/specs"
+# spec_name = "{issue}-{slug}.md"             # also {date} (YYYY-MM-DD)
+# branch = "f/{issue}-{slug}"                 # also {type}, from the issue's type:<prefix> label
+# branch_types = []                           # e.g. ["feat", "fix", "docs", "chore", "ops"]; first is the default
+# worktree_root = "../{project}-worktrees"
+# worktree_name = "{issue}-{slug}"
+# quarantine = []                             # test ids no acceptance check may reference
+
+[verify]
+# fast_budget_s = 300
+# cap_s = 600
+# full_cap_s = 3600
+# fast_locks = []
+# full_locks = []                             # e.g. ["docker"] when --full needs the machine's only docker stack
+
+[tiers]
+# docs_globs = ["docs/**", "**/*.md"]
+# sensitive = []                              # paths that make a change T3
+# gate_extra = []                             # extra gate files (always T3)
+# deps = []                                   # extra dependency manifests (T2), added to the core list in ci/tier.py
+
+[integrity]
+# threshold_globs = ["**/jest.config.*", "**/vitest.config.*", "**/.eslintrc*", "**/eslint.config.*",
+#                    "**/tsconfig*.json", "**/.coveragerc", "**/.nycrc*"]
+assert = ['\bt\.(?:Error|Fatal)f?\(']      # Go (success test: Stacks); extra regexes, added to the core lists in ci/integrity.py: removed
+# skip = []                                   #   assertions, added skips and added suppressions in test files raise
+# suppress = []                               #   to T2, e.g. assert = ['\bt\.(?:Error|Fatal)f?\(']  (Go)
+
+[authority]
+approver = "seifhamdy33"                           # the GitHub login whose spec-approved label counts (declared T3)
+
+[packet]
+# max_lines = 40
+# extra = []                                  # extra headings, e.g. ["### Checklist"]
+
+[packet.headings]
+# intent = "## Intent"
+# ac = "## Acceptance checks"
+# changed = "## What changed"
+# needs_you = "## Needs you"                  # decisions made for the owner, and deviations from the spec
+# not_verified = "## Not verified"            # a heading without "Not verified" needs a "Not verified: ..." line
+# rollback = "## Rollback"
