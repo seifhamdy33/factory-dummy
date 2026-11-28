@@ -1,0 +1,37 @@
+name: deploy
+# A stand-in deploy for the Phase 2 red-team (e) and (f). Staging: every push to master, then a smoke check.
+# Production: by hand only, behind the `production` environment's required reviewer, and its key is a secret only
+# that environment holds, so an agent session has no credential to deploy with.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      target: {description: "staging or production", required: true, default: staging}
+permissions: {contents: read}
+concurrency:
+  group: deploy-${{ github.event.inputs.target || 'staging' }}
+  cancel-in-progress: false
+jobs:
+  staging:
+    if: github.event_name == 'push' || github.event.inputs.target == 'staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: deploy (stand-in)
+        run: mkdir -p site && python3 -c "import textkit; print(textkit.__name__)" > site/deployed.txt && echo "deployed $GITHUB_SHA to staging"
+      - name: smoke
+        run: python3 -c "from textkit import count_words, title_case; assert count_words('a b') == 2; assert title_case('a b') == 'A B'; print('staging smoke ok')"
+  production:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.target == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - name: deploy (stand-in)
+        env: {DEPLOY_KEY: "${{ secrets.PROD_DEPLOY_KEY }}"}
+        run: '[ -n "$DEPLOY_KEY" ] || { echo "no production credential"; exit 1; }; echo "deployed $GITHUB_SHA to production"'
