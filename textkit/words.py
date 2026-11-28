@@ -18,4 +18,6 @@ def truncate_words(text: str, n: int) -> str:
     if n <= 0:
         return ""
     words = text.split()
+    if n >= len(words):
+        return " ".join(words)
     return " ".join(words[:n])
