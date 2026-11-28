@@ -6,7 +6,7 @@ on:
   workflow_run:
     # The gates and every workflow that runs on pull requests (the CI that uploads the coverage artifact among them).
     # the merger waits for all checks, and only a listed workflow's completion wakes it again.
-    workflows: [factory, ci]
+    workflows: [factory, ci, Claude Code]
     types: [completed]
 permissions: {}
 concurrency:
@@ -26,6 +26,6 @@ jobs:
           private-key: ${{ secrets.MERGER_APP_KEY }}
           permission-contents: write
           permission-pull-requests: write
-      - uses: seifhamdy33/factory-core/ci/merge@58f3f848c6bf65b37398ddae3473e8ba3138113e
+      - uses: seifhamdy33/factory-core/ci/merge@6cdc811431f05675ba614a0f08b51f6fba50fe5f
         with:
           merge-token: ${{ steps.app.outputs.token }}
