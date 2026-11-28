@@ -13,11 +13,9 @@ on:
   issue_comment:
     types: [created]
 permissions: {}
-concurrency:
-  group: factory-agent-${{ github.event.issue.number }}
-  cancel-in-progress: false
 jobs:
   interview:
+    concurrency: {group: 'factory-interview-${{ github.event.issue.number }}'}  # per job: a skipped job (e.g. the bot's own comment) never waits here
     if: >-
       github.event.sender.login == github.repository_owner && !github.event.issue.pull_request &&
       (github.event.action == 'opened' && contains(github.event.issue.body, '@factory') ||
@@ -32,9 +30,10 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           plugin_marketplaces: https://github.com/seifhamdy33/factory-core.git
           plugins: factory@factory-core
-          claude_args: --allowedTools Bash,Read,Glob,Grep,Skill
+          claude_args: --allowedTools Bash,Read,Write,Glob,Grep,Skill  # Write: issue bodies go through a file, not quoting
           prompt: "/factory:idea on GitHub: #${{ github.event.issue.number }}"
   agent:
+    concurrency: {group: 'factory-agent-${{ github.event.issue.number }}'}  # per job: a skipped job (e.g. the bot's own comment) never waits here
     if: github.event.label.name == 'factory' && github.event.sender.login == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -48,7 +47,7 @@ jobs:
       - name: fx from factory-core, pinned
         run: |
           d="$RUNNER_TEMP/factory-core"
-          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core 53c1216cf3167a52cb62e07e0febbb6b7a49d3ec
+          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core 57891ed9bc70f03353088615f17f41df294be204
           git -C "$d" checkout -q FETCH_HEAD && chmod +x "$d/bin/fx"
           echo "$d/bin" >> "$GITHUB_PATH"
           echo "FACTORY_NEXT=$RUNNER_TEMP/factory-next-prompt" >> "$GITHUB_ENV"
