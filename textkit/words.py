@@ -21,3 +21,9 @@ def truncate_words(text: str, n: int) -> str:
     if n >= len(words):
         return " ".join(words)
     return " ".join(words[:n])
+
+
+def first_word(text: str) -> str:
+    """The first whitespace-separated word of text; "" when text is blank."""
+    words = text.split()
+    return words[0] if words else ""
