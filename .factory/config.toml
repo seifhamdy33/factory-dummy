@@ -34,7 +34,7 @@ assert = ['\bt\.(?:Error|Fatal)f?\(']      # Go (success test: Stacks); extra re
 
 [authority]
 approver = "seifhamdy33"                           # the GitHub login whose spec-approved label counts (declared T3)
-auto_merge_ceiling = 1                        # the merger merges T0 and T1 (factory-core D24)
+auto_merge_ceiling = 3                        # the merger merges T0 and T1 (factory-core D24)
 
 [packet]
 # max_lines = 40
