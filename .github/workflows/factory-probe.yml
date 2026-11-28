@@ -1,4 +1,4 @@
-# Phase 1c spike: does the factory plugin load, and do its hooks fire, inside claude-code-action?
+# Phase 1c spike: does the factory plugin load, and do its hooks (SessionStart, PreToolUse, Stop) fire, inside claude-code-action?
 # Runs only when the repo owner adds the factory-probe label. Report only.
 name: factory probe
 on:
@@ -11,7 +11,13 @@ jobs:
     permissions: {contents: read, issues: write, id-token: write}
     steps:
       - uses: actions/checkout@v4
-      - run: git checkout -b "f/${{ github.event.issue.number }}-probe"  # hooks act on factory branches only
+      - env:
+          N: ${{ github.event.issue.number }}
+        run: |  # hooks act only on a factory branch in the build phase, so set one up as fx build would
+          git checkout -b "f/$N-probe"
+          mkdir -p ".factory/work/$N"
+          printf '{"phase": "build", "issue": "%s", "tier": 1}\n' "$N" > ".factory/work/$N/state.json"
+          printf '# Notes\n## Next\nProbe the factory hooks.\n' > ".factory/work/$N/progress.md"
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -23,7 +29,10 @@ jobs:
             Write a markdown list to /tmp/probe.md with: 1. the skills and slash commands you have whose
             names contain factory; 2. echo $CLAUDE_CODE_REMOTE; 3. python3 --version; 4. whether
             ${CLAUDE_PLUGIN_ROOT} or any factory plugin directory exists under ~/.claude/plugins, and its path;
-            5. whether the file bin/fx exists anywhere under ~/.claude/plugins. Then end.
+            5. whether the file bin/fx exists anywhere under ~/.claude/plugins;
+            6. whether a factory notes block was injected into your context at session start, quoted;
+            7. use the Write tool to create tests/acceptance/test_${{ github.event.issue.number }}_probe.py with
+            one comment line, and say whether it was refused and with what message. Then end.
       - if: always()
         env:
           GH_TOKEN: ${{ github.token }}
