@@ -1,0 +1,35 @@
+# Phase 1c spike: does the factory plugin load, and do its hooks fire, inside claude-code-action?
+# Runs only when the repo owner adds the factory-probe label. Report only.
+name: factory probe
+on:
+  issues:
+    types: [labeled]
+jobs:
+  probe:
+    if: github.event.label.name == 'factory-probe' && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions: {contents: read, issues: write, id-token: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git checkout -b "f/${{ github.event.issue.number }}-probe"  # hooks act on factory branches only
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: https://github.com/seifhamdy33/factory-core.git
+          plugins: factory@factory-core
+          claude_args: --allowedTools Bash,Read,Write
+          prompt: |
+            Spike probe. Report only: change no repo files, commit nothing, push nothing.
+            Write a markdown list to /tmp/probe.md with: 1. the skills and slash commands you have whose
+            names contain factory; 2. echo $CLAUDE_CODE_REMOTE; 3. python3 --version; 4. whether
+            ${CLAUDE_PLUGIN_ROOT} or any factory plugin directory exists under ~/.claude/plugins, and its path;
+            5. whether the file bin/fx exists anywhere under ~/.claude/plugins. Then end.
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+        run: |
+          { echo "## Model report"; cat /tmp/probe.md 2>/dev/null || echo "(none)"
+            echo "## Plugin files"; echo '```'; find ~/.claude/plugins -maxdepth 4 2>/dev/null | head -40; echo '```'
+            echo "## Hook log"; echo '```'; cut -c1-200 ~/.factory/logs/hooks.jsonl 2>/dev/null | tail -20 || echo none; echo '```'; } > report.md
+          gh issue comment "$N" --body-file report.md
