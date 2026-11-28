@@ -6,7 +6,7 @@ on:
   workflow_run:
     # The gates and every workflow that runs on pull requests (the CI that uploads the coverage artifact among them).
     # the merger waits for all checks, and only a listed workflow's completion wakes it again.
-    workflows: [factory, ci]
+    workflows: [factory, ci, Claude Code]
     types: [completed]
 permissions: {}
 concurrency:

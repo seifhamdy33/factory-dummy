@@ -20,7 +20,7 @@ project = "factory-dummy"                       # default: the GitHub repo name
 # full_locks = []                             # e.g. ["docker"] when --full needs the machine's only docker stack
 
 [tiers]
-# docs_globs = ["docs/**", "**/*.md"]
+# docs_globs = ["docs/**", "**/*.md"]          # can only narrow: a file is docs only if the core's globs match too
 # sensitive = []                              # paths that make a change T3
 # gate_extra = []                             # extra gate files (always T3)
 # deps = []                                   # extra dependency manifests (T2), added to the core list in ci/tier.py
@@ -28,16 +28,33 @@ project = "factory-dummy"                       # default: the GitHub repo name
 [integrity]
 # threshold_globs = ["**/jest.config.*", "**/vitest.config.*", "**/.eslintrc*", "**/eslint.config.*",
 #                    "**/tsconfig*.json", "**/.coveragerc", "**/.nycrc*"]
-assert = ['\bt\.(?:Error|Fatal)f?\(']      # Go (success test: Stacks); extra regexes, added to the core lists in ci/integrity.py: removed
-# skip = []                                   #   assertions, added skips and added suppressions in test files raise
-# suppress = []                               #   to T2, e.g. assert = ['\bt\.(?:Error|Fatal)f?\(']  (Go)
+# A deliberate fixture, not for this Python repo: it exercises the overlay's extra-assertion mechanism, and the
+# factory-core Go stacks test (on fixture/go-base) relies on it. It matches Go's t.Error/t.Errorf/t.Fatal/t.Fatalf,
+# so removing one of those from a test file raises the change to T2. Keep it.
+assert = ['\bt\.(?:Error|Fatal)f?\(']
+# skip = []                                   # extra regexes, added to the core lists in ci/integrity.py: removed
+# suppress = []                               #   assertions, added skips and added suppressions in test files raise
+#                                             #   to T2
 
 [authority]
-approver = "seifhamdy33"                           # the GitHub login whose spec-approved label counts (declared T3)
-auto_merge_ceiling = 1                        # the merger merges T0 and T1 (factory-core D24)
+approver = "seifhamdy33"                        # the GitHub login whose spec-approved label counts (declared T3)
+auto_merge_ceiling = 1                          # the merger merges T0 and T1; the mutation score (77%, >= 60) allows T1
+# agents = []                                 # PR authors the merger accepts; default: the owner, claude[bot],
+                                              #   factory-agent[bot]
+
+[mutation]                                      # written by /factory:onboard; the score caps the merger's ceiling
+score = 77                                      # 24 killed / 31 (24 + 7 survived); no timeouts, no uncovered mutants
+date = "2026-11-28"
+tool = "cosmic-ray 8.9.0"                       # mutmut needs POSIX or WSL; onboarded on Windows
+sample = ["textkit/words.py", "textkit/__init__.py"]  # the only source modules changed in the last 90 days
+
+[coverage]                                    # the merger reads it from the repo's CI; missing or low -> T2 (G1)
+# artifact = "coverage"                       # the artifact a successful pull_request run uploads (ci.yml does)
+# path = "lcov.info"                          # the LCOV file inside it
+# changed_lines_min = 80                      # percent of added code lines covered; can only be raised
 
 [packet]
-# max_lines = 40
+# max_lines = 40                              # at most 40
 # extra = []                                  # extra headings, e.g. ["### Checklist"]
 
 [packet.headings]
