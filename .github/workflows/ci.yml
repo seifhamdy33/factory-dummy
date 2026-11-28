@@ -1,0 +1,23 @@
+name: ci
+# Tests with coverage. The merger (factory-merger.yml) reads the `coverage` artifact of a successful pull_request run
+# for changed-line coverage (factory-core D24, G1).
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --quiet coverage==7.17.5
+      - run: python3 -m coverage run --branch --source=textkit -m unittest discover -s tests -t . -q
+      - run: python3 -m coverage lcov -o lcov.info && python3 -m coverage report
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: lcov.info
