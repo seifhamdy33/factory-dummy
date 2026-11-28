@@ -26,6 +26,7 @@ jobs:
           private-key: ${{ secrets.MERGER_APP_KEY }}
           permission-contents: write
           permission-pull-requests: write
+          permission-issues: write  # GitHub closes the PR's `Closes #n` issues only when the merging actor may
       - uses: seifhamdy33/factory-core/ci/merge@58f3f848c6bf65b37398ddae3473e8ba3138113e
         with:
           merge-token: ${{ steps.app.outputs.token }}
