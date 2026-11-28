@@ -1,6 +1,6 @@
 import unittest
 
-from textkit import count_words, title_case
+from textkit import count_words, reverse_words, title_case
 
 
 class Words(unittest.TestCase):
@@ -10,3 +10,17 @@ class Words(unittest.TestCase):
 
     def test_title_case(self):
         self.assertEqual(title_case("hELLO wORLD"), "Hello World")
+
+    def test_reverse_words(self):
+        self.assertEqual(reverse_words("hello big world"), "world big hello")
+        self.assertEqual(reverse_words("solo"), "solo")
+
+    def test_reverse_words_empty(self):
+        self.assertEqual(reverse_words(""), "")
+
+    def test_reverse_words_whitespace_only(self):
+        self.assertEqual(reverse_words("   "), "")
+        self.assertEqual(reverse_words(" \t\n "), "")
+
+    def test_reverse_words_extra_whitespace(self):
+        self.assertEqual(reverse_words("  hello   big \t world \n"), "world big hello")
