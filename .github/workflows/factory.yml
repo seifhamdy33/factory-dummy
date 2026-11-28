@@ -15,7 +15,7 @@ jobs:
     permissions: {contents: read, pull-requests: write, issues: write, statuses: write, actions: read}
     steps:
       - id: gates
-        uses: seifhamdy33/factory-core/ci@aa77060e83526b617605965e884963b2b04914cb  # factory-core main after Phase 1b
+        uses: seifhamdy33/factory-core/ci@305a12df319991eadca09ca540a00418d21825c2  # factory-core main with the CRLF spec fix (#2)
       - if: steps.gates.outputs.pin == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
