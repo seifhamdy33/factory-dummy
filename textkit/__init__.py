@@ -1,4 +1,4 @@
 """Small text helpers used to exercise the factory."""
-from textkit.words import count_words, reverse_words, title_case
+from textkit.words import count_words, reverse_words, title_case, vowel_count
 
-__all__ = ["count_words", "reverse_words", "title_case"]
+__all__ = ["count_words", "reverse_words", "title_case", "vowel_count"]

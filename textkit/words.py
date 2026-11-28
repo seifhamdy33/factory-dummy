@@ -11,3 +11,8 @@ def title_case(text: str) -> str:
 def reverse_words(text: str) -> str:
     """Words of text in reverse order, joined with single spaces."""
     return " ".join(reversed(text.split()))
+
+
+def vowel_count(text: str) -> int:
+    """Number of vowels (a, e, i, o, u, either case) in text."""
+    return sum(1 for c in text.lower() if c in "aeiou")
