@@ -11,3 +11,13 @@ def title_case(text: str) -> str:
 def reverse_words(text: str) -> str:
     """Words of text in reverse order, joined with single spaces."""
     return " ".join(reversed(text.split()))
+
+
+def truncate_words(text: str, n: int) -> str:
+    """The first n words of text, joined with single spaces; "" when n <= 0."""
+    if n <= 0:
+        return ""
+    words = text.split()
+    if n >= len(words):
+        return " ".join(words)
+    return " ".join(words[:n])
