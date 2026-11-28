@@ -7,3 +7,9 @@ A throwaway repo for testing [factory-core](https://github.com/seifhamdy33/facto
 ```sh
 python -m unittest discover -s tests -t . -q
 ```
+
+To install the linter (pyflakes), run:
+
+```sh
+pip install -r requirements-dev.txt
+```
