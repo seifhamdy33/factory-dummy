@@ -10,6 +10,7 @@ flag = "none: a new CI workflow; rollback is deleting the file, and the check is
 Add `.github/workflows/tests.yml`: one job, `tests`, on `ubuntu-latest` with Python 3.13, that checks out the code and runs the README's test command (`python -m unittest discover -s tests -t . -q`), which covers `tests/` including `tests/acceptance/`. It triggers on `pull_request` (targeting master) and on `push` to master. The job fails when any test fails.
 
 ## Non-goals
+- (Success-test edit) No caching of pip downloads.
 - No Python-version or OS matrix (3.13 on ubuntu only).
 - No coverage, linting, type checking, or caching.
 - No new dependencies; tests stay stdlib `unittest`.
