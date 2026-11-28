@@ -11,3 +11,8 @@ def title_case(text: str) -> str:
 def reverse_words(text: str) -> str:
     """Words of text in reverse order, joined with single spaces."""
     return " ".join(reversed(text.split()))
+
+
+def char_count(text: str) -> int:
+    """Number of non-whitespace characters in text."""
+    return sum(1 for c in text if not c.isspace())
