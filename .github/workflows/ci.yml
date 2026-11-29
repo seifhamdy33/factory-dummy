@@ -21,3 +21,4 @@ jobs:
         with:
           name: coverage
           path: lcov.info
+# rollback check fixture (#90): this line is never merged
