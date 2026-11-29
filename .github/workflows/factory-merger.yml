@@ -31,6 +31,6 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-issues: write  # GitHub closes the PR's `Closes #n` issues only when the merging actor may
-      - uses: seifhamdy33/factory-core/ci/merge@cd7888ab5adb0e0151c7c1892fe68de72be3fc79
+      - uses: seifhamdy33/factory-core/ci/merge@c72713defc985c4d069fbb0a2037a7a0dbe99de4
         with:
           merge-token: ${{ steps.app.outputs.token }}
