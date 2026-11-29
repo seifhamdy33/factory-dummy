@@ -38,3 +38,8 @@ def last_word(text: str) -> str:
 def shout(text: str) -> str:
     """text upper-cased."""
     return text.upper()
+
+
+def whisper(text: str) -> str:
+    """text lower-cased."""
+    return text.lower()
