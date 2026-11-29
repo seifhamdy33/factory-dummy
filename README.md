@@ -14,3 +14,5 @@ Run the tests with `python -m unittest discover -s tests -t .`.
 The factory onboarding recorded a mutation score of 77% (cosmic-ray), which allows T1 auto-merge.
 
 Spike note (factory-core D30 item 9): this line moves master so the merger updates a behind PR.
+
+<!-- rollback check nudge (factory-core D30): moves master while update_branches = false -->
