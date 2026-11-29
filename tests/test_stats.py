@@ -1,6 +1,6 @@
 import unittest
 
-from textkit.stats import char_count, word_count
+from textkit.stats import char_count, longest_word, word_count
 
 
 class Stats(unittest.TestCase):
@@ -22,3 +22,18 @@ class Stats(unittest.TestCase):
     def test_char_count_whitespace(self):
         self.assertEqual(char_count(" \t\n "), 4)
         self.assertEqual(char_count("a\r\nb"), 4)
+
+    def test_longest_word(self):
+        self.assertEqual(longest_word("the quick brown fox"), "quick")
+        self.assertEqual(longest_word("solo"), "solo")
+
+    def test_longest_word_tie_first_wins(self):
+        self.assertEqual(longest_word("ab cd ef"), "ab")
+        self.assertEqual(longest_word("a bbb cc ddd"), "bbb")
+
+    def test_longest_word_blank(self):
+        self.assertEqual(longest_word(""), "")
+        self.assertEqual(longest_word(" \t\n "), "")
+
+    def test_longest_word_mixed_whitespace(self):
+        self.assertEqual(longest_word("  ab\tcde\n\nfg  "), "cde")
