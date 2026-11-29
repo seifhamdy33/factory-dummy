@@ -33,3 +33,8 @@ def last_word(text: str) -> str:
     """The last whitespace-separated word of text; "" when text is blank."""
     words = text.split()
     return words[-1] if words else ""
+
+
+def shout(text: str) -> str:
+    """text upper-cased."""
+    return text.upper()
