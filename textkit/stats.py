@@ -14,3 +14,9 @@ def char_count(text: str) -> int:
 def longest_word(text: str) -> str:
     """The longest whitespace-separated word in text; the first wins a tie, "" when text is blank."""
     return max(text.split(), key=len, default="")
+
+
+def average_word_length(text: str) -> float:
+    """Mean length of the whitespace-separated words in text, as a float; 0.0 when text is blank."""
+    words = text.split()
+    return sum(map(len, words)) / len(words) if words else 0.0
