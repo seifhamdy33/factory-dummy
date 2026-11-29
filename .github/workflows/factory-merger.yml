@@ -8,13 +8,17 @@ on:
     # the merger waits for all checks, and only a listed workflow's completion wakes it again.
     workflows: [factory, ci, Claude Code]
     types: [completed]
+  pull_request_target:
+    # An owner's merge moves the merge queue too (spec: merge order). It runs this file from the default branch, and
+    # no step checks out or runs the PR's code.
+    types: [closed]
 permissions: {}
 concurrency:
-  group: factory-merger-${{ github.event.workflow_run.head_sha }}
+  group: factory-merger-${{ github.event.workflow_run.head_sha || 'queue' }}
   cancel-in-progress: false
 jobs:
   merge:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || (github.event_name == 'pull_request_target' && github.event.pull_request.merged)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {contents: read, pull-requests: read, issues: read, checks: read, statuses: read, actions: read}
@@ -27,6 +31,6 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-issues: write  # GitHub closes the PR's `Closes #n` issues only when the merging actor may
-      - uses: seifhamdy33/factory-core/ci/merge@8f26b9cce93a4f8149f19f3c8075e59994c560de
+      - uses: seifhamdy33/factory-core/ci/merge@cd7888ab5adb0e0151c7c1892fe68de72be3fc79
         with:
           merge-token: ${{ steps.app.outputs.token }}
