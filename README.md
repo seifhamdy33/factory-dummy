@@ -2,7 +2,7 @@
 
 A throwaway repo for testing [factory-core](https://github.com/seifhamdy33/factory-core), including its slices and merge queue. Nothing here is used anywhere.
 
-`textkit` is a tiny text-helper package. Run the tests with:
+`textkit` is a tiny text-helper package with no dependencies. Run the tests with:
 
 ```sh
 python -m unittest discover -s tests -t . -q
