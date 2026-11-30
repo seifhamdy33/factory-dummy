@@ -15,7 +15,7 @@ jobs:
     permissions: {contents: read, pull-requests: write, issues: write, statuses: write, actions: read}
     steps:
       - id: gates
-        uses: seifhamdy33/factory-core/ci@f2b5a36a2487eb1de8217a29159cc8a67a3e69fe  # factory-core PR 19 head: merge queue, parallel sessions, slices (D30)
+        uses: seifhamdy33/factory-core/ci@99a4912dac462ff962f558f43b38373c4547ab75  # factory-core PR 19 head: merge queue, parallel sessions, slices (D30)
       - if: steps.gates.outputs.pin == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
