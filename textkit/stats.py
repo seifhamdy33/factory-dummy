@@ -16,6 +16,11 @@ def longest_word(text: str) -> str:
     return max(text.split(), key=len, default="")
 
 
+def shortest_word(text: str) -> str:
+    """The shortest whitespace-separated word in text; the first wins a tie, "" when text is blank."""
+    return min(text.split(), key=len, default="")
+
+
 def average_word_length(text: str) -> float:
     """Mean length of the whitespace-separated words in text, as a float; 0.0 when text is blank."""
     words = text.split()
