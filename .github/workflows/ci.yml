@@ -1,4 +1,5 @@
 name: ci
+# probe: a workflow change on the base (reverted right after)
 # Tests with coverage. The merger (factory-merger.yml) reads the `coverage` artifact of a successful pull_request run
 # for changed-line coverage (factory-core D24, G1).
 on:
