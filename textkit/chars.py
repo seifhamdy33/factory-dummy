@@ -6,3 +6,8 @@ def count_digits(text: str) -> int:
 def count_letters(text: str) -> int:
     """Number of characters in text that are letters (str.isalpha), "" counting 0."""
     return sum(1 for ch in text if ch.isalpha())
+
+
+def count_digits_ascii(text: str) -> int:
+    """Number of characters in text that are ASCII digits (0-9), "" counting 0."""
+    return sum(1 for ch in text if ch in "0123456789")
