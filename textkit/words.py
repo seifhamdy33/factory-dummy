@@ -48,3 +48,8 @@ def shout(text: str) -> str:
 def whisper(text: str) -> str:
     """text lower-cased."""
     return text.lower()
+
+
+def swap_case(text: str) -> str:
+    """text with the case of every letter swapped, as str.swapcase does."""
+    return text.swapcase()
