@@ -2,6 +2,7 @@
 
 A throwaway repo for testing [factory-core](https://github.com/seifhamdy33/factory-core), including its slices and merge queue. Nothing here is used anywhere.
 
+Written in pure Python,
 `textkit` is a tiny helper package for plain text. Run the tests with:
 
 ```sh
