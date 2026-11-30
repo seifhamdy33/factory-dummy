@@ -25,3 +25,8 @@ def average_word_length(text: str) -> float:
     """Mean length of the whitespace-separated words in text, as a float; 0.0 when text is blank."""
     words = text.split()
     return sum(map(len, words)) / len(words) if words else 0.0
+
+
+def count_spaces(text: str) -> int:
+    """Number of space characters (U+0020) in text; other whitespace doesn't count."""
+    return text.count(" ")
