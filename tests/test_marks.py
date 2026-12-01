@@ -15,8 +15,8 @@ class CountQuestions(unittest.TestCase):
                 self.assertEqual(count_questions(text), expected)
 
     def test_other_unicode_question_marks_do_not_count(self):
-        self.assertEqual(count_questions("？¿‽؟;"), 0)
-        self.assertEqual(count_questions("a?b？c"), 1)
+        self.assertEqual(count_questions("\uff1f\u00bf\u203d\u061f\u037e"), 0)
+        self.assertEqual(count_questions("a?b\uff1fc"), 1)
 
 
 if __name__ == "__main__":
