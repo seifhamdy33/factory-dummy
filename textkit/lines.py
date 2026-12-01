@@ -6,3 +6,8 @@ def line_count(text: str) -> int:
 def blank_line_count(text: str) -> int:
     """Number of lines in text, as in str.splitlines, that are empty or only whitespace, as in str.isspace."""
     return sum(not line.strip() for line in text.splitlines())
+
+
+def longest_line(text: str) -> str:
+    """Longest line of text by len(), lines as in str.splitlines: the first if several tie, "" if there are none."""
+    return max(text.splitlines(), key=len, default="")
