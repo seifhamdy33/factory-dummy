@@ -1,3 +1,8 @@
 def line_count(text: str) -> int:
     """Number of lines in text, as in str.splitlines: a final line break adds no line, "" counting 0."""
     return len(text.splitlines())
+
+
+def blank_line_count(text: str) -> int:
+    """Number of lines in text, as in str.splitlines, that are empty or only whitespace, as in str.isspace."""
+    return sum(not line.strip() for line in text.splitlines())
