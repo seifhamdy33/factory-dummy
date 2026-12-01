@@ -30,3 +30,8 @@ def average_word_length(text: str) -> float:
 def count_spaces(text: str) -> int:
     """Number of space characters (U+0020) in text; other whitespace doesn't count."""
     return text.count(" ")
+
+
+def count_tabs(text: str) -> int:
+    """Number of tab characters (U+0009) in text; other whitespace doesn't count."""
+    return text.count("\t")
