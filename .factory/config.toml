@@ -38,7 +38,6 @@ assert = ['\bt\.(?:Error|Fatal)f?\(']
 
 [authority]
 approver = "seifhamdy33"                        # the GitHub login whose spec-approved label counts (declared T3)
-update_branches = false                         # rollback check (D30)
 auto_merge_ceiling = 1                          # the merger merges T0 and T1; the mutation score (77%, >= 60) allows T1
 # agents = []                                 # PR authors the merger accepts; default: the owner, claude[bot],
                                               #   factory-agent[bot]
