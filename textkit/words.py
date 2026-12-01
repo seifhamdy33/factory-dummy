@@ -8,6 +8,11 @@ def count_unique_words(text: str) -> int:
     return len(set(text.split()))
 
 
+def count_long_words(text: str, n: int) -> int:
+    """Number of whitespace-separated words in text longer than n characters; 0 when text is blank."""
+    return sum(len(w) > n for w in text.split())
+
+
 def title_case(text: str) -> str:
     """Capitalize the first letter of each word and lower-case the rest."""
     return " ".join(w[:1].upper() + w[1:].lower() for w in text.split())
