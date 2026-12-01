@@ -35,3 +35,8 @@ def count_spaces(text: str) -> int:
 def count_tabs(text: str) -> int:
     """Number of tab characters (U+0009) in text; other whitespace doesn't count."""
     return text.count("\t")
+
+
+def count_commas(text: str) -> int:
+    """Number of comma characters (U+002C) in text; other punctuation and other Unicode commas don't count."""
+    return text.count(",")
