@@ -15,6 +15,6 @@ Run the tests with `python -m unittest discover -s tests -t .`.
 In its first run, the factory onboarding recorded a mutation score of 77% (cosmic-ray) for the whole package as it was
 then (`__init__.py` and `words.py`), which allows T1 auto-merge.
 
-Spike note (factory-core D30 item 9): this line moves master so the merger updates a behind PR.
+Spike note: this line belongs to a conflict check.
 
 <!-- rollback check nudge (factory-core D30): moves master while update_branches = false -->
