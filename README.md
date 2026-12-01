@@ -16,5 +16,6 @@ In its first run, the factory onboarding recorded a mutation score of 77% (cosmi
 then (`__init__.py` and `words.py`), which allows T1 auto-merge.
 
 Spike note: this line belongs to a merge queue check.
+Spike note: this line belongs to a conflict check.
 
 <!-- rollback check nudge (factory-core D30): moves master while update_branches = false -->
