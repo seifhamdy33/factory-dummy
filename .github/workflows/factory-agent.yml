@@ -49,7 +49,7 @@ jobs:
       - name: fx from factory-core, pinned
         run: |
           d="$RUNNER_TEMP/factory-core"
-          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core 1539b5422275b4c8380fc750bbbbda2c09d50590
+          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core fe9f8920c91ad4f93ac820cfdb3c5b2408be45ae
           git -C "$d" checkout -q FETCH_HEAD && chmod +x "$d/bin/fx"
           echo "$d/bin" >> "$GITHUB_PATH"
           echo "FACTORY_NEXT=$RUNNER_TEMP/factory-next-prompt" >> "$GITHUB_ENV"
