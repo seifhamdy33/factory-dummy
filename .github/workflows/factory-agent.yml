@@ -24,12 +24,12 @@ jobs:
     timeout-minutes: 30
     permissions: {contents: read, issues: write, id-token: write}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - name: factory-core, pinned  # the plugin's hooks and skills come from the same commit as fx and the gates
         run: |
           d="$RUNNER_TEMP/factory-core"
-          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core 608a9b5914c9699ddff0e54fa0a93a8017e37ca7
+          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core b0cfba38e4836b3e047d9dceaa0a2428f22d207a
           git -C "$d" checkout -q FETCH_HEAD
       - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
         with:
@@ -49,12 +49,12 @@ jobs:
       FACTORY_OWNER: ${{ github.repository_owner }}  # G6's owner: an app token can't read /user
       N: ${{ github.event.issue.number }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {fetch-depth: 0, persist-credentials: false}  # A4: setup scripts must not find a write token
       - name: factory-core, pinned (fx, and the plugin below)
         run: |
           d="$RUNNER_TEMP/factory-core"
-          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core 608a9b5914c9699ddff0e54fa0a93a8017e37ca7
+          git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/seifhamdy33/factory-core b0cfba38e4836b3e047d9dceaa0a2428f22d207a
           git -C "$d" checkout -q FETCH_HEAD && chmod +x "$d/bin/fx"
           echo "$d/bin" >> "$GITHUB_PATH"
           echo "FACTORY_NEXT=$RUNNER_TEMP/factory-next-prompt" >> "$GITHUB_ENV"

@@ -15,7 +15,7 @@ jobs:
     permissions: {contents: read, pull-requests: write, issues: write, statuses: write, actions: read}
     steps:
       - id: gates
-        uses: seifhamdy33/factory-core/ci@608a9b5914c9699ddff0e54fa0a93a8017e37ca7  # factory-core main after #33
+        uses: seifhamdy33/factory-core/ci@b0cfba38e4836b3e047d9dceaa0a2428f22d207a  # factory-core main after #35
       - if: steps.gates.outputs.pin == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
