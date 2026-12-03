@@ -24,3 +24,8 @@ def count_upper(text: str) -> int:
 def count_vowels(text: str) -> int:
     """Number of characters in text that are ASCII vowels (a e i o u, either case), "" counting 0."""
     return sum(1 for ch in text if ch in "aeiouAEIOU")
+
+
+def count_lower(text: str) -> int:
+    """Number of characters in text that are lower-case letters (str.islower), "" counting 0."""
+    return sum(1 for ch in text if ch.islower())
