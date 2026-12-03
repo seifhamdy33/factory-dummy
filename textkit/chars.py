@@ -19,3 +19,8 @@ def count_digits_ascii(text: str) -> int:
 def count_upper(text: str) -> int:
     """Number of characters in text that are upper-case letters (str.isupper), "" counting 0."""
     return sum(1 for ch in text if ch.isupper())
+
+
+def count_vowels(text: str) -> int:
+    """Number of characters in text that are ASCII vowels (a e i o u, either case), "" counting 0."""
+    return sum(1 for ch in text if ch in "aeiouAEIOU")
